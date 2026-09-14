@@ -4,7 +4,7 @@ Tags: block, scroll, animation, indicator, gutenberg
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,7 +78,23 @@ Yes. The front-end indicator is saved as a keyboard-focusable button-like contro
 
 The icon and optional text still render without JavaScript. JavaScript is only needed for click-to-scroll and automatic hide-on-scroll behavior.
 
+== Screenshots ==
+
+1. The block on a full-height hero, animating and inviting the visitor down the page.
+2. Five icon styles: mouse, arrow, chevron, dots, and hand.
+3. Four preset sizes plus any custom CSS size.
+4. Icons and labels follow the block's text color and support custom text.
+5. Absolute positioning pins the indicator anywhere inside a Cover or Group.
+6. Accessible by default: a real button, reduced-motion aware, keyboard friendly.
+7. Block settings in the editor sidebar: icon type, size, label, and position.
+8. Finding the block in the inserter.
+
 == Changelog ==
+
+= 1.0.2 =
+
+* Register the five icons with the WordPress 7.1 Icons API so they can be reused in the core Icon block.
+* Add screenshots and a WordPress Playground blueprint with a demo page for the plugin directory's live preview.
 
 = 1.0.1 =
 
