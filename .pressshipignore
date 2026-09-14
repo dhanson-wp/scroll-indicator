@@ -1,3 +1,4 @@
 .pressshipignore
 assets/
 .wp-playground/
+artefact.xml
