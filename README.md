@@ -1,10 +1,13 @@
-![Scroll Indicator brand banner](assets/banner-1544x500.png)
+![Scroll Indicator brand banner](.wordpress-org/banner-1544x500.png)
 
 # Scroll Indicator
 
 Scroll Indicator is a lightweight WordPress block for adding a “keep scrolling” cue to landing pages, editorial layouts, hero sections, and long-form content.
 
 Site builders can choose an icon style, tune the size and color, add optional text, and let visitors click or keyboard-activate the indicator to move one viewport down the page.
+
+- [Scroll Indicator on WordPress.org](https://wordpress.org/plugins/scroll-indicator/)
+- [Live demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dhanson-wp/scroll-indicator/trunk/.wordpress-org/blueprints/blueprint.json)
 
 ## Highlights
 
@@ -20,10 +23,9 @@ Site builders can choose an icon style, tune the size and color, add optional te
 
 ## Installation
 
-1. Download or build the plugin ZIP.
-2. Upload the ZIP from **Plugins → Add Plugin → Upload Plugin** in WordPress.
-3. Activate **Scroll Indicator**.
-4. Add the **Scroll Indicator** block to any post or page.
+1. In WordPress, go to **Plugins → Add Plugin** and search for **Scroll Indicator**, or upload a ZIP you built with `npm run plugin-zip`.
+2. Activate **Scroll Indicator**.
+3. Add the **Scroll Indicator** block to any post or page.
 
 ## Development
 
@@ -54,7 +56,7 @@ Create a local plugin ZIP:
 npm run plugin-zip
 ```
 
-PressShip is the preferred WordPress.org submission path for this repo:
+Pressship is the preferred WordPress.org submission path for this repo:
 
 ```bash
 npx pressship pack .
@@ -85,16 +87,16 @@ and runs Pressship's readme validator and Plugin Check.
 
 ## WordPress.org Assets
 
-The `assets/` directory contains WordPress.org plugin directory artwork:
+`.wordpress-org/` holds the plugin directory listing assets: banners, icons, `screenshot-1.png` through `screenshot-8.png`, and `blueprints/blueprint.json`, which powers the live preview on WordPress.org. Pressship syncs this folder to the SVN `assets/` directory on release and leaves it out of the plugin ZIP.
 
-- `banner-1544x500.png`
-- `banner-772x250.png`
-- `icon-256x256.png`
-- `icon-128x128.png`
+## Playground Blueprints
 
-These are intended for the WordPress.org SVN `assets` directory after the plugin is approved. They are not required inside the installable plugin ZIP.
+- `.wordpress-org/blueprints/blueprint.json` installs the released plugin from WordPress.org and builds a demo page. It is the WordPress.org live preview.
+- `.wp-playground/blueprint.json` installs the current `trunk` straight from GitHub, so you can try unreleased changes: [open trunk in Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dhanson-wp/scroll-indicator/trunk/.wp-playground/blueprint.json).
 
-The compiled block files live in `compiled/` so PressShip includes them in the installable ZIP by default.
+To test a local checkout instead, run `npx pressship demo .`.
+
+The compiled block files live in `compiled/` so Pressship includes them in the installable ZIP by default.
 
 ## License
 
