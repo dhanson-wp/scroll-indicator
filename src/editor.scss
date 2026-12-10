@@ -1,34 +1,7 @@
 .scroll-indicator-icon-picker,
 .scroll-indicator-size-picker,
 .scroll-indicator-position-picker {
-	border: 0;
-	padding: 0;
-	margin: 0 0 16px;
-
-	legend {
-		font-weight: 500;
-		margin-bottom: 8px;
-	}
-}
-
-.scroll-indicator-icon-buttons {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-
-	.scroll-indicator-icon-button {
-		width: 44px;
-		height: 44px;
-		padding: 8px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-
-		svg {
-			width: 20px;
-			height: 20px;
-		}
-	}
+	margin-bottom: 16px;
 }
 
 .scroll-indicator-icon-preview {
@@ -37,6 +10,11 @@
 	height: 20px;
 	justify-content: center;
 	width: 20px;
+
+	svg {
+		height: 20px;
+		width: 20px;
+	}
 
 	&.icon-mouse,
 	&.icon-arrow-down,
@@ -49,23 +27,6 @@
 		line {
 			fill: none;
 		}
-	}
-}
-
-.scroll-indicator-mode-buttons {
-	display: grid;
-	gap: 4px;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	margin-bottom: 12px;
-}
-
-.scroll-indicator-position-buttons {
-	display: flex;
-	gap: 4px;
-
-	.components-button {
-		justify-content: center;
-		min-width: 44px;
 	}
 }
 

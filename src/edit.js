@@ -3,7 +3,7 @@ import {
 	useBlockProps,
 	InspectorControls,
 	BlockControls,
-	AlignmentToolbar,
+	BlockAlignmentToolbar,
 } from '@wordpress/block-editor';
 import { useRef } from '@wordpress/element';
 import {
@@ -18,11 +18,16 @@ import {
 	PanelBody,
 	TextControl,
 	ToggleControl,
-	ButtonGroup,
-	Button,
 	RangeControl,
 	ToolbarButton,
 	ToolbarGroup,
+	// ToggleGroupControl is the documented replacement for ButtonGroup and is
+	// used throughout core, but is still only exported with this prefix.
+	/* eslint-disable @wordpress/no-unsafe-wp-apis */
+	__experimentalToggleGroupControl as ToggleGroupControl,
+	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
+	__experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon,
+	/* eslint-enable @wordpress/no-unsafe-wp-apis */
 } from '@wordpress/components';
 import { useDispatch } from '@wordpress/data';
 
@@ -55,6 +60,21 @@ const ICON_OPTIONS = [
 	{ value: 'scroll-dots', label: __( 'Dots', 'scroll-indicator' ) },
 	{ value: 'hand-point', label: __( 'Hand', 'scroll-indicator' ) },
 ];
+
+// ToggleGroupControlOptionIcon renders `icon` through the Icon component, so
+// each preview needs a stable component reference.
+const ICON_PREVIEWS = Object.fromEntries(
+	ICON_OPTIONS.map( ( { value } ) => {
+		const IconComponent = ICON_COMPONENTS[ value ];
+		const IconPreview = () => (
+			<span className={ `scroll-indicator-icon-preview icon-${ value }` }>
+				<IconComponent />
+			</span>
+		);
+
+		return [ value, IconPreview ];
+	} )
+);
 
 const ICON_SIZE_OPTIONS = [
 	{ value: 'S', label: __( 'Small', 'scroll-indicator' ), text: 'S' },
@@ -278,9 +298,10 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						/>
 					</ToolbarGroup>
 				) : (
-					<AlignmentToolbar
+					<BlockAlignmentToolbar
 						value={ toolbarAlignment }
 						onChange={ setAlignment }
+						controls={ [ 'left', 'center', 'right' ] }
 					/>
 				) }
 			</BlockControls>
@@ -289,80 +310,66 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					title={ __( 'Settings', 'scroll-indicator' ) }
 					initialOpen={ true }
 				>
-					<fieldset className="scroll-indicator-icon-picker">
-						<legend>
-							{ __( 'Icon Type', 'scroll-indicator' ) }
-						</legend>
-						<ButtonGroup className="scroll-indicator-icon-buttons">
-							{ ICON_OPTIONS.map( ( option ) => {
-								const IconComponent =
-									ICON_COMPONENTS[ option.value ];
-								return (
-									<Button
-										key={ option.value }
-										className="scroll-indicator-icon-button"
-										isPressed={ iconType === option.value }
-										onClick={ () =>
-											setAttributes( {
-												iconType: option.value,
-											} )
-										}
-										label={ option.label }
-										showTooltip
-									>
-										<span
-											className={ `scroll-indicator-icon-preview icon-${ option.value }` }
-										>
-											<IconComponent />
-										</span>
-									</Button>
-								);
-							} ) }
-						</ButtonGroup>
-					</fieldset>
-					<fieldset className="scroll-indicator-size-picker">
-						<legend>
-							{ __( 'Icon Size', 'scroll-indicator' ) }
-						</legend>
-						<ButtonGroup className="scroll-indicator-size-buttons">
-							{ ICON_SIZE_OPTIONS.map( ( option ) => (
-								<Button
-									key={ option.value }
-									isPressed={ iconSize === option.value }
-									label={ option.label }
-									showTooltip
-									onClick={ () =>
-										setIconSize( option.value )
-									}
-								>
-									{ option.text }
-								</Button>
-							) ) }
-						</ButtonGroup>
-						{ iconSize === 'custom' && (
-							<RangeControl
-								label={ __(
-									'Custom size',
-									'scroll-indicator'
-								) }
-								value={ customSizeNumber }
-								min={ CUSTOM_SIZE_MIN }
-								max={ CUSTOM_SIZE_MAX }
-								step={ 1 }
-								renderTooltipContent={ ( value ) =>
-									`${ value }px`
-								}
-								onChange={ ( value ) =>
-									setAttributes( {
-										customSizeValue: `${
-											value || CUSTOM_SIZE_DEFAULT
-										}px`,
-									} )
-								}
+					<ToggleGroupControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						className="scroll-indicator-icon-picker"
+						label={ __( 'Icon type', 'scroll-indicator' ) }
+						value={ normalizedIconType }
+						onChange={ ( value ) =>
+							setAttributes( { iconType: value } )
+						}
+						isBlock
+					>
+						{ ICON_OPTIONS.map( ( option ) => (
+							<ToggleGroupControlOptionIcon
+								key={ option.value }
+								value={ option.value }
+								label={ option.label }
+								icon={ ICON_PREVIEWS[ option.value ] }
 							/>
-						) }
-					</fieldset>
+						) ) }
+					</ToggleGroupControl>
+					<ToggleGroupControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						className="scroll-indicator-size-picker"
+						label={ __( 'Icon size', 'scroll-indicator' ) }
+						value={ iconSize }
+						onChange={ setIconSize }
+						isBlock
+					>
+						{ ICON_SIZE_OPTIONS.map( ( option ) => (
+							<ToggleGroupControlOption
+								key={ option.value }
+								value={ option.value }
+								label={ option.text }
+								aria-label={ option.label }
+								showTooltip
+							/>
+						) ) }
+					</ToggleGroupControl>
+					{ iconSize === 'custom' && (
+						<RangeControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Custom size', 'scroll-indicator' ) }
+							value={ customSizeNumber }
+							min={ CUSTOM_SIZE_MIN }
+							max={ CUSTOM_SIZE_MAX }
+							step={ 1 }
+							renderTooltipContent={ ( value ) => `${ value }px` }
+							onChange={ ( value ) =>
+								setAttributes( {
+									customSizeValue: `${
+										value || CUSTOM_SIZE_DEFAULT
+									}px`,
+								} )
+							}
+						/>
+					) }
 					<ToggleControl
+						__nextHasNoMarginBottom
 						label={ __( 'Show text', 'scroll-indicator' ) }
 						checked={ showText }
 						onChange={ ( value ) =>
@@ -388,92 +395,79 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					title={ __( 'Position', 'scroll-indicator' ) }
 					initialOpen={ false }
 				>
-					<fieldset className="scroll-indicator-position-picker">
-						<legend>
-							{ __( 'Position Mode', 'scroll-indicator' ) }
-						</legend>
-						<ButtonGroup className="scroll-indicator-mode-buttons">
-							{ POSITION_MODE_OPTIONS.map( ( option ) => (
-								<Button
-									key={ option.value }
-									isPressed={
-										normalizedPositionMode === option.value
-									}
-									onClick={ () =>
-										setAttributes( {
-											positionMode: option.value,
-										} )
-									}
-								>
-									{ option.label }
-								</Button>
-							) ) }
-						</ButtonGroup>
-					</fieldset>
+					<ToggleGroupControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						className="scroll-indicator-position-picker"
+						label={ __( 'Position mode', 'scroll-indicator' ) }
+						value={ normalizedPositionMode }
+						onChange={ ( value ) =>
+							setAttributes( { positionMode: value } )
+						}
+						isBlock
+					>
+						{ POSITION_MODE_OPTIONS.map( ( option ) => (
+							<ToggleGroupControlOption
+								key={ option.value }
+								value={ option.value }
+								label={ option.label }
+							/>
+						) ) }
+					</ToggleGroupControl>
 					{ normalizedPositionMode === 'flow' && (
-						<fieldset className="scroll-indicator-position-picker">
-							<legend>
-								{ __( 'Alignment', 'scroll-indicator' ) }
-							</legend>
-							<ButtonGroup className="scroll-indicator-position-buttons">
-								{ FLOW_ALIGNMENT_OPTIONS.map( ( option ) => {
-									const AlignmentIcon = option.icon;
-
-									return (
-										<Button
-											key={ option.value }
-											icon={ AlignmentIcon }
-											label={ option.label }
-											showTooltip
-											isPressed={
-												normalizedFlowAlign ===
-												option.value
-											}
-											onClick={ () =>
-												setAttributes( {
-													flowAlign: option.value,
-													align: option.value,
-												} )
-											}
-										/>
-									);
-								} ) }
-							</ButtonGroup>
-						</fieldset>
+						<ToggleGroupControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							className="scroll-indicator-position-picker"
+							label={ __( 'Alignment', 'scroll-indicator' ) }
+							value={ normalizedFlowAlign }
+							onChange={ ( value ) =>
+								setAttributes( {
+									flowAlign: value,
+									align: value,
+								} )
+							}
+							isBlock
+						>
+							{ FLOW_ALIGNMENT_OPTIONS.map( ( option ) => (
+								<ToggleGroupControlOptionIcon
+									key={ option.value }
+									value={ option.value }
+									label={ option.label }
+									icon={ option.icon }
+								/>
+							) ) }
+						</ToggleGroupControl>
 					) }
 					{ normalizedPositionMode === 'fixed' && (
-						<fieldset className="scroll-indicator-position-picker">
-							<legend>
-								{ __( 'Screen Position', 'scroll-indicator' ) }
-							</legend>
-							<ButtonGroup className="scroll-indicator-position-buttons">
-								{ SCREEN_POSITION_OPTIONS.map( ( option ) => {
-									const PositionIcon = option.icon;
-
-									return (
-										<Button
-											key={ option.value }
-											icon={ PositionIcon }
-											label={ option.label }
-											showTooltip
-											isPressed={
-												normalizedScreenPosition ===
-												option.value
-											}
-											onClick={ () =>
-												setAttributes( {
-													screenPosition:
-														option.value,
-													align: getAlignmentFromScreenPosition(
-														option.value
-													),
-												} )
-											}
-										/>
-									);
-								} ) }
-							</ButtonGroup>
-						</fieldset>
+						<ToggleGroupControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							className="scroll-indicator-position-picker"
+							label={ __(
+								'Screen position',
+								'scroll-indicator'
+							) }
+							value={ normalizedScreenPosition }
+							onChange={ ( value ) =>
+								setAttributes( {
+									screenPosition: value,
+									align: getAlignmentFromScreenPosition(
+										value
+									),
+								} )
+							}
+							isBlock
+						>
+							{ SCREEN_POSITION_OPTIONS.map( ( option ) => (
+								<ToggleGroupControlOptionIcon
+									key={ option.value }
+									value={ option.value }
+									label={ option.label }
+									icon={ option.icon }
+								/>
+							) ) }
+						</ToggleGroupControl>
 					) }
 					{ normalizedPositionMode === 'absolute' && (
 						<div className="scroll-indicator-absolute-controls">
@@ -487,6 +481,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								) }
 							</p>
 							<RangeControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
 								label={ __( 'Horizontal', 'scroll-indicator' ) }
 								value={ normalizedAbsoluteX }
 								min={ 0 }
@@ -496,6 +492,8 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 								}
 							/>
 							<RangeControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
 								label={ __( 'Vertical', 'scroll-indicator' ) }
 								value={ normalizedAbsoluteY }
 								min={ 0 }

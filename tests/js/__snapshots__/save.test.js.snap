@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`save renders absolute positioning 1`] = `"<div class="wp-block-scroll-indicator-scroll-indicator is-position-absolute" style="--scroll-indicator-size:24px;--scroll-indicator-x:20%;--scroll-indicator-y:75%"><button type="button" class="scroll-indicator icon-mouse" aria-label="Scroll down" data-hide-after-scrolling="true"><svg viewBox="0 0 24 38" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="36" rx="11" ry="11"></rect><line x1="12" y1="8" x2="12" y2="16" stroke-linecap="round" class="scroll-wheel"></line></svg><div class="scroll-text">Scroll down</div></button></div>"`;
 

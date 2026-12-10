@@ -133,16 +133,16 @@
 }
 
 .wp-block-cover:has(
-.wp-block-scroll-indicator-scroll-indicator.is-position-absolute
+	.wp-block-scroll-indicator-scroll-indicator.is-position-absolute
 ),
 .wp-block-group:has(
-.wp-block-scroll-indicator-scroll-indicator.is-position-absolute
+	.wp-block-scroll-indicator-scroll-indicator.is-position-absolute
 ) {
 	position: relative;
 }
 
 .wp-block-cover:has(
-.wp-block-scroll-indicator-scroll-indicator.is-position-absolute
+	.wp-block-scroll-indicator-scroll-indicator.is-position-absolute
 ) {
 
 	> .wp-block-cover__inner-container {
