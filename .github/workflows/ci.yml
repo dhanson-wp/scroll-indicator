@@ -18,9 +18,9 @@ jobs:
     name: Lint, test, and build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -56,7 +56,7 @@ jobs:
         # Lowest supported version (plugin header) and current stable.
         php: [ '7.4', '8.4' ]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -75,9 +75,9 @@ jobs:
     env:
       PRESSSHIP_VERSION: 0.2.2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -99,8 +99,12 @@ jobs:
       - name: Install Chromium for the readme validator
         run: playwright install --with-deps chromium
 
+      # Pressship exits non-zero when it finds blocking issues. Keep going so
+      # the next step can print every finding as an annotation and decide.
       - name: Run Pressship verify
-        run: pressship verify . --json > "$RUNNER_TEMP/verify.json"
+        run: |
+          pressship verify . --json > "$RUNNER_TEMP/verify.json" || echo "pressship verify exited with $?"
+          cat "$RUNNER_TEMP/verify.json"
 
       - name: Report findings
         run: node .github/scripts/check-pressship-verify.mjs "$RUNNER_TEMP/verify.json"
