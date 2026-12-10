@@ -66,9 +66,22 @@ npx pressship publish . --dry-run
 ```bash
 npm run lint:js
 npm run lint:css
+npm test
 php -l scroll-indicator.php
+npx pressship verify .
 npm audit --omit=dev --audit-level=high
 ```
+
+Unit tests live in `tests/js/` and run with Jest through `@wordpress/scripts`.
+`tests/js/save.test.js` snapshots the saved block markup. If a snapshot
+changes, existing posts will show a block validation error, so add a block
+deprecation in the same change and then update the snapshot with
+`npm run test:unit -- -u`.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request and
+push to `trunk`. It lints, runs the unit tests, rebuilds `compiled/` and fails
+if the committed build is out of date, checks PHP syntax on PHP 7.4 and 8.4,
+and runs Pressship's readme validator and Plugin Check.
 
 ## WordPress.org Assets
 

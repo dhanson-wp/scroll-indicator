@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [ trunk ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    name: Lint, test, and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint JavaScript
+        run: npm run lint:js
+
+      - name: Lint styles
+        run: npm run lint:css
+
+      - name: Unit tests
+        run: npm run test:unit -- --ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check compiled/ is up to date
+        run: |
+          if [ -n "$(git status --porcelain -- compiled)" ]; then
+            echo "::error::compiled/ is out of date. Run 'npm run build' and commit the result."
+            git status --short -- compiled
+            git diff --stat -- compiled
+            exit 1
+          fi
+
+  php:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Lowest supported version (plugin header) and current stable.
+        php: [ '7.4', '8.4' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+
+      - name: Lint PHP files
+        run: |
+          find . -name '*.php' -not -path './node_modules/*' -print0 \
+            | xargs -0 -n1 php -l
+
+  plugin-check:
+    name: Plugin Check (Pressship verify)
+    runs-on: ubuntu-latest
+    env:
+      PRESSSHIP_VERSION: 0.2.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pressship runs Plugin Check in a throwaway WordPress install that
+      # uses SQLite, so PHP needs the SQLite extensions.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: none
+
+      - name: Install Pressship
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pressship" "pressship@$PRESSSHIP_VERSION"
+          echo "$RUNNER_TEMP/pressship/node_modules/.bin" >> "$GITHUB_PATH"
+
+      # The WordPress.org readme validator runs in headless Chromium.
+      - name: Install Chromium for the readme validator
+        run: playwright install --with-deps chromium
+
+      - name: Run Pressship verify
+        run: pressship verify . --json > "$RUNNER_TEMP/verify.json"
+
+      - name: Report findings
+        run: node .github/scripts/check-pressship-verify.mjs "$RUNNER_TEMP/verify.json"

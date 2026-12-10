@@ -9,10 +9,12 @@
         "build": "wp-scripts build --webpack-copy-php --output-path=compiled",
         "format": "wp-scripts format",
         "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
-        "lint:js": "wp-scripts lint-js \"src/**/*.js\"",
+        "lint:js": "wp-scripts lint-js \"src/**/*.js\" \"tests/**/*.js\"",
         "packages-update": "wp-scripts packages-update",
         "plugin-zip": "npx pressship pack .",
-        "start": "wp-scripts start --blocks-manifest --output-path=compiled"
+        "start": "wp-scripts start --blocks-manifest --output-path=compiled",
+        "test": "npm run test:unit",
+        "test:unit": "wp-scripts test-unit-js"
     },
     "devDependencies": {
         "@wordpress/icons": "^13.1.0",
