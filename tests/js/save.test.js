@@ -84,4 +84,24 @@ describe( 'save', () => {
 	it( 'renders left flow alignment', () => {
 		expect( render( { flowAlign: 'left' } ) ).toMatchSnapshot();
 	} );
+
+	it( 'renders animation settings', () => {
+		expect(
+			render( {
+				animationStyle: 'fade',
+				animationSpeed: 'slow',
+				animationRepeat: 'three',
+			} )
+		).toMatchSnapshot();
+	} );
+
+	it( 'renders animation settings with alignment and position', () => {
+		expect(
+			render( {
+				positionMode: 'fixed',
+				align: 'left',
+				animationStyle: 'none',
+			} )
+		).toMatchSnapshot();
+	} );
 } );
