@@ -4,7 +4,7 @@ Tags: block, scroll, animation, indicator, gutenberg
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,13 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 8. Finding the block in the inserter.
 
 == Changelog ==
+
+= 1.0.3 =
+
+* Replace the deprecated alignment and button-group pickers with current editor controls.
+* Add a block deprecation so blocks saved with 1.0.0 migrate cleanly.
+* Raise the minimum WordPress version to 6.6 and test up to 7.2.
+* Update build tools and add unit tests and CI.
 
 = 1.0.2 =
 

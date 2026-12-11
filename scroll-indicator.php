@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Scroll Indicator
  * Description:       An animated scroll indicator with multiple icon styles that encourages users to scroll down the page.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Derek Hanson
