@@ -12,6 +12,8 @@ Add an animated scroll indicator block that encourages visitors to keep moving t
 
 == Description ==
 
+**[Try the live demo](https://wordpress.org/plugins/scroll-indicator/?preview=1)** in WordPress Playground. No install needed.
+
 Scroll Indicator adds a focused block for landing pages, hero sections, editorial layouts, and long-form content. It gives visitors a clear visual cue that there is more to explore below the fold.
 
 Choose from multiple icon styles, adjust the size, use native WordPress text color controls, add optional helper text, and let visitors click or keyboard-activate the indicator to move smoothly down the page.
@@ -40,6 +42,10 @@ The generated files in `compiled/` are built from `src/index.js`, `src/view.js`,
 2. `npm run build`
 
 The public source repository is maintained at https://github.com/dhanson-wp/scroll-indicator.
+
+= Enjoying Scroll Indicator? =
+
+A [quick review on WordPress.org](https://wordpress.org/support/plugin/scroll-indicator/reviews/#new-post) helps other site builders find the block. Found a bug or have an idea? Open a thread in the [support forum](https://wordpress.org/support/plugin/scroll-indicator/) or on [GitHub](https://github.com/dhanson-wp/scroll-indicator/issues).
 
 = Good For =
 
