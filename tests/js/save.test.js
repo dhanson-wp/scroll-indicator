@@ -84,4 +84,20 @@ describe( 'save', () => {
 	it( 'renders left flow alignment', () => {
 		expect( render( { flowAlign: 'left' } ) ).toMatchSnapshot();
 	} );
+
+	it( 'renders a next block target with an offset', () => {
+		expect(
+			render( { scrollTarget: 'next-block', scrollOffset: 80 } )
+		).toMatchSnapshot();
+	} );
+
+	it( 'renders an anchor target', () => {
+		expect(
+			render( { scrollTarget: 'anchor', scrollAnchor: 'features' } )
+		).toMatchSnapshot();
+	} );
+
+	it( 'renders with hiding after scrolling turned off', () => {
+		expect( render( { hideAfterScrolling: false } ) ).toMatchSnapshot();
+	} );
 } );

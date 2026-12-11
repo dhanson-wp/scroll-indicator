@@ -16,6 +16,7 @@ import {
 } from '@wordpress/icons';
 import {
 	PanelBody,
+	SelectControl,
 	TextControl,
 	ToggleControl,
 	RangeControl,
@@ -29,7 +30,7 @@ import {
 	__experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon,
 	/* eslint-enable @wordpress/no-unsafe-wp-apis */
 } from '@wordpress/components';
-import { useDispatch } from '@wordpress/data';
+import { useDispatch, useSelect } from '@wordpress/data';
 
 import './editor.scss';
 import {
@@ -49,6 +50,12 @@ import {
 	getScreenPositionFromAlignment,
 	getAlignmentClassName,
 } from './position';
+import {
+	SCROLL_OFFSET_MAX,
+	getScrollOffset,
+	getScrollTarget,
+	sanitizeAnchor,
+} from './scroll-target';
 
 const ICON_OPTIONS = [
 	{ value: 'mouse', label: __( 'Mouse', 'scroll-indicator' ) },
@@ -134,6 +141,41 @@ const SCREEN_POSITION_OPTIONS = [
 	},
 ];
 
+const SCROLL_TARGET_OPTIONS = [
+	{ value: 'viewport', label: __( 'Next screen', 'scroll-indicator' ) },
+	{ value: 'next-block', label: __( 'Next block', 'scroll-indicator' ) },
+	{ value: 'anchor', label: __( 'Anchor', 'scroll-indicator' ) },
+];
+
+function collectAnchors( blocks, anchors = [] ) {
+	blocks.forEach( ( block ) => {
+		if ( block.attributes?.anchor ) {
+			anchors.push( block.attributes.anchor );
+		}
+		collectAnchors( block.innerBlocks || [], anchors );
+	} );
+
+	return anchors;
+}
+
+function getAnchorHelp( anchor, hasAnchor ) {
+	if ( ! anchor ) {
+		return __(
+			'Enter the HTML anchor of the block to scroll to. Set one on any block under Advanced > HTML anchor.',
+			'scroll-indicator'
+		);
+	}
+
+	if ( ! hasAnchor ) {
+		return __(
+			'No block in this content uses that anchor yet. If it is not elsewhere on the page, the indicator scrolls one screen instead.',
+			'scroll-indicator'
+		);
+	}
+
+	return __( 'Scrolls to the block with this anchor.', 'scroll-indicator' );
+}
+
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
 		iconType = 'mouse',
@@ -147,7 +189,29 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		absoluteX = 50,
 		absoluteY = 85,
 		flowAlign = 'center',
+		hideAfterScrolling = true,
+		scrollTarget = 'viewport',
+		scrollAnchor = '',
+		scrollOffset = 0,
 	} = attributes;
+
+	const normalizedScrollTarget = getScrollTarget( scrollTarget );
+	const normalizedScrollAnchor = sanitizeAnchor( scrollAnchor );
+	const hasMatchingAnchor = useSelect(
+		( select ) => {
+			if (
+				normalizedScrollTarget !== 'anchor' ||
+				! normalizedScrollAnchor
+			) {
+				return false;
+			}
+
+			return collectAnchors(
+				select( 'core/block-editor' ).getBlocks()
+			).includes( normalizedScrollAnchor );
+		},
+		[ normalizedScrollTarget, normalizedScrollAnchor ]
+	);
 
 	const blockRef = useRef();
 	const { selectBlock } = useDispatch( 'core/block-editor' );
@@ -515,6 +579,83 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							) }
 						</p>
 					) }
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Scroll behavior', 'scroll-indicator' ) }
+					initialOpen={ false }
+				>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Scroll to', 'scroll-indicator' ) }
+						value={ normalizedScrollTarget }
+						options={ SCROLL_TARGET_OPTIONS }
+						onChange={ ( value ) =>
+							setAttributes( { scrollTarget: value } )
+						}
+						help={
+							normalizedScrollTarget === 'next-block'
+								? __(
+										'Scrolls to the block after this one, or after the section it sits in, such as a Cover.',
+										'scroll-indicator'
+									)
+								: undefined
+						}
+					/>
+					{ normalizedScrollTarget === 'anchor' && (
+						<TextControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'HTML anchor', 'scroll-indicator' ) }
+							value={ scrollAnchor }
+							placeholder="features"
+							onChange={ ( value ) =>
+								setAttributes( {
+									scrollAnchor: sanitizeAnchor( value ),
+								} )
+							}
+							help={ getAnchorHelp(
+								normalizedScrollAnchor,
+								hasMatchingAnchor
+							) }
+						/>
+					) }
+					{ normalizedScrollTarget !== 'viewport' && (
+						<RangeControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Offset', 'scroll-indicator' ) }
+							help={ __(
+								'Stops this many pixels above the target, so a sticky header does not cover it.',
+								'scroll-indicator'
+							) }
+							value={ getScrollOffset( scrollOffset ) }
+							min={ 0 }
+							max={ SCROLL_OFFSET_MAX }
+							step={ 1 }
+							renderTooltipContent={ ( value ) => `${ value }px` }
+							onChange={ ( value ) =>
+								setAttributes( {
+									scrollOffset: getScrollOffset( value ),
+								} )
+							}
+						/>
+					) }
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Hide after scrolling',
+							'scroll-indicator'
+						) }
+						help={ __(
+							'Fades the indicator out once the visitor scrolls down, and back in at the top of the page.',
+							'scroll-indicator'
+						) }
+						checked={ hideAfterScrolling !== false }
+						onChange={ ( value ) =>
+							setAttributes( { hideAfterScrolling: value } )
+						}
+					/>
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>

@@ -8,6 +8,7 @@ import {
 	getScreenPositionFromAlignment,
 	getAlignmentClassName,
 } from './position';
+import { getScrollTargetDataAttributes } from './scroll-target';
 
 export default function save( { attributes } ) {
 	const {
@@ -22,6 +23,7 @@ export default function save( { attributes } ) {
 		absoluteX = 50,
 		absoluteY = 85,
 		flowAlign = 'center',
+		hideAfterScrolling = true,
 	} = attributes;
 
 	const normalizedIconType = getIconType( iconType );
@@ -55,7 +57,10 @@ export default function save( { attributes } ) {
 				type="button"
 				className={ `scroll-indicator icon-${ normalizedIconType }` }
 				aria-label={ label }
-				data-hide-after-scrolling="true"
+				data-hide-after-scrolling={
+					hideAfterScrolling === false ? 'false' : 'true'
+				}
+				{ ...getScrollTargetDataAttributes( attributes ) }
 			>
 				<IconRenderer iconType={ normalizedIconType } />
 				{ showText && <div className="scroll-text">{ label }</div> }
