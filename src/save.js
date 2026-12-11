@@ -8,6 +8,7 @@ import {
 	getScreenPositionFromAlignment,
 	getAlignmentClassName,
 } from './position';
+import { getAnimationClassNames } from './animation';
 
 export default function save( { attributes } ) {
 	const {
@@ -36,13 +37,17 @@ export default function save( { attributes } ) {
 	);
 
 	const blockProps = useBlockProps.save( {
-		className: getPositionClassNames(
-			positionMode,
-			normalizedScreenPosition,
-			normalizedFlowAlign
-		)
-			.concat( ' ', getAlignmentClassName( align ) )
-			.trim(),
+		className: [
+			getPositionClassNames(
+				positionMode,
+				normalizedScreenPosition,
+				normalizedFlowAlign
+			),
+			getAlignmentClassName( align ),
+			getAnimationClassNames( attributes ),
+		]
+			.filter( Boolean )
+			.join( ' ' ),
 		style: {
 			'--scroll-indicator-size': sizeValue,
 			...getPositionStyle( positionMode, absoluteX, absoluteY ),

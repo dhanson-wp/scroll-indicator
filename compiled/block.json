@@ -55,6 +55,18 @@
     "flowAlign": {
       "type": "string",
       "default": "center"
+    },
+    "animationStyle": {
+      "type": "string",
+      "default": "default"
+    },
+    "animationSpeed": {
+      "type": "string",
+      "default": "normal"
+    },
+    "animationRepeat": {
+      "type": "string",
+      "default": "forever"
     }
   },
   "supports": {
