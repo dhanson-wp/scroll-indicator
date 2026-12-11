@@ -195,6 +195,83 @@
 		.icon-hand-point svg {
 			animation: scroll-indicator-bounce 2s infinite;
 		}
+
+		// Arrow in circle: nudge the arrow down inside the ring
+		.icon-arrow-circle .circle-arrow {
+			animation: scroll-indicator-nudge 2s ease-in-out infinite;
+		}
+
+		// Cascading chevrons: light up top to bottom
+		.icon-chevron-cascade .chevron {
+			animation: scroll-indicator-dot-pulse 1.4s ease-in-out infinite;
+		}
+
+		.icon-chevron-cascade .chevron-2 {
+			animation-delay: 0.2s;
+		}
+
+		.icon-chevron-cascade .chevron-3 {
+			animation-delay: 0.4s;
+		}
+
+		// Swipe up: the hand slides up while the trail fades in
+		.icon-swipe-up .swipe-hand {
+			animation: scroll-indicator-swipe 2s ease-in-out infinite;
+		}
+
+		.icon-swipe-up .swipe-trail {
+			animation: scroll-indicator-fade-pulse 2s ease-in-out infinite;
+		}
+
+		// Line and dot: the dot travels down the line
+		.icon-line-dot .travel-dot {
+			animation: scroll-indicator-travel 2s ease-in-out infinite;
+		}
+	}
+
+	@keyframes scroll-indicator-nudge {
+
+		0%,
+		100% {
+			transform: translateY(-2px);
+		}
+
+		50% {
+			transform: translateY(2px);
+		}
+	}
+
+	@keyframes scroll-indicator-swipe {
+
+		0%,
+		100% {
+			transform: translateY(3px);
+		}
+
+		50% {
+			transform: translateY(-3px);
+		}
+	}
+
+	@keyframes scroll-indicator-travel {
+
+		0% {
+			opacity: 0;
+			transform: translateY(0);
+		}
+
+		20% {
+			opacity: 1;
+		}
+
+		80% {
+			opacity: 1;
+		}
+
+		100% {
+			opacity: 0;
+			transform: translateY(22px);
+		}
 	}
 
 	@keyframes scroll-indicator-bounce {

@@ -59,6 +59,16 @@ const ICON_OPTIONS = [
 	},
 	{ value: 'scroll-dots', label: __( 'Dots', 'scroll-indicator' ) },
 	{ value: 'hand-point', label: __( 'Hand', 'scroll-indicator' ) },
+	{
+		value: 'arrow-circle',
+		label: __( 'Arrow in circle', 'scroll-indicator' ),
+	},
+	{
+		value: 'chevron-cascade',
+		label: __( 'Cascading chevrons', 'scroll-indicator' ),
+	},
+	{ value: 'swipe-up', label: __( 'Swipe up', 'scroll-indicator' ) },
+	{ value: 'line-dot', label: __( 'Line and dot', 'scroll-indicator' ) },
 ];
 
 // ToggleGroupControlOptionIcon renders `icon` through the Icon component, so

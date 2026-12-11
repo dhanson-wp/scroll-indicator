@@ -19,12 +19,17 @@
 	&.icon-mouse,
 	&.icon-arrow-down,
 	&.icon-chevron-bounce,
-	&.icon-hand-point {
+	&.icon-hand-point,
+	&.icon-arrow-circle,
+	&.icon-chevron-cascade,
+	&.icon-swipe-up {
 
 		svg,
 		path,
 		rect,
-		line {
+		line,
+		circle,
+		g {
 			fill: none;
 		}
 	}
