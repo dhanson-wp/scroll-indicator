@@ -51,6 +51,12 @@ import {
 	getAlignmentClassName,
 } from './position';
 import {
+	getAnimationClassNames,
+	getAnimationRepeat,
+	getAnimationSpeed,
+	getAnimationStyle,
+} from './animation';
+import {
 	SCROLL_OFFSET_MAX,
 	getScrollOffset,
 	getScrollTarget,
@@ -141,6 +147,20 @@ const SCREEN_POSITION_OPTIONS = [
 	},
 ];
 
+const ANIMATION_STYLE_OPTIONS = [
+	{ value: 'default', label: __( 'Icon default', 'scroll-indicator' ) },
+	{ value: 'bounce', label: __( 'Bounce', 'scroll-indicator' ) },
+	{ value: 'pulse', label: __( 'Pulse', 'scroll-indicator' ) },
+	{ value: 'fade', label: __( 'Fade', 'scroll-indicator' ) },
+	{ value: 'none', label: __( 'None', 'scroll-indicator' ) },
+];
+
+const ANIMATION_SPEED_OPTIONS = [
+	{ value: 'slow', label: __( 'Slow', 'scroll-indicator' ) },
+	{ value: 'normal', label: __( 'Normal', 'scroll-indicator' ) },
+	{ value: 'fast', label: __( 'Fast', 'scroll-indicator' ) },
+];
+
 const SCROLL_TARGET_OPTIONS = [
 	{ value: 'viewport', label: __( 'Next screen', 'scroll-indicator' ) },
 	{ value: 'next-block', label: __( 'Next block', 'scroll-indicator' ) },
@@ -189,11 +209,16 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		absoluteX = 50,
 		absoluteY = 85,
 		flowAlign = 'center',
+		animationStyle = 'default',
+		animationSpeed = 'normal',
+		animationRepeat = 'forever',
 		hideAfterScrolling = true,
 		scrollTarget = 'viewport',
 		scrollAnchor = '',
 		scrollOffset = 0,
 	} = attributes;
+
+	const normalizedAnimationStyle = getAnimationStyle( animationStyle );
 
 	const normalizedScrollTarget = getScrollTarget( scrollTarget );
 	const normalizedScrollAnchor = sanitizeAnchor( scrollAnchor );
@@ -330,13 +355,17 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 	const blockProps = useBlockProps( {
 		ref: blockRef,
-		className: getPositionClassNames(
-			normalizedPositionMode,
-			normalizedScreenPosition,
-			normalizedFlowAlign
-		)
-			.concat( ' ', getAlignmentClassName( align ) )
-			.trim(),
+		className: [
+			getPositionClassNames(
+				normalizedPositionMode,
+				normalizedScreenPosition,
+				normalizedFlowAlign
+			),
+			getAlignmentClassName( align ),
+			getAnimationClassNames( attributes ),
+		]
+			.filter( Boolean )
+			.join( ' ' ),
 		style: {
 			'--scroll-indicator-size': sizeValue,
 			...getPositionStyle(
@@ -656,6 +685,78 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 							setAttributes( { hideAfterScrolling: value } )
 						}
 					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Animation', 'scroll-indicator' ) }
+					initialOpen={ false }
+				>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Style', 'scroll-indicator' ) }
+						value={ normalizedAnimationStyle }
+						options={ ANIMATION_STYLE_OPTIONS }
+						onChange={ ( value ) =>
+							setAttributes( { animationStyle: value } )
+						}
+						help={ __(
+							'Visitors who ask their device to reduce motion never see the animation.',
+							'scroll-indicator'
+						) }
+					/>
+					{ normalizedAnimationStyle !== 'none' && (
+						<>
+							<ToggleGroupControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								className="scroll-indicator-animation-speed-picker"
+								label={ __( 'Speed', 'scroll-indicator' ) }
+								value={ getAnimationSpeed( animationSpeed ) }
+								onChange={ ( value ) =>
+									setAttributes( { animationSpeed: value } )
+								}
+								isBlock
+							>
+								{ ANIMATION_SPEED_OPTIONS.map( ( option ) => (
+									<ToggleGroupControlOption
+										key={ option.value }
+										value={ option.value }
+										label={ option.label }
+									/>
+								) ) }
+							</ToggleGroupControl>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Repeat forever',
+									'scroll-indicator'
+								) }
+								help={
+									getAnimationRepeat( animationRepeat ) ===
+									'three'
+										? __(
+												'Plays three times, then stops.',
+												'scroll-indicator'
+											)
+										: __(
+												'Keeps animating while the indicator is visible.',
+												'scroll-indicator'
+											)
+								}
+								checked={
+									getAnimationRepeat( animationRepeat ) ===
+									'forever'
+								}
+								onChange={ ( value ) =>
+									setAttributes( {
+										animationRepeat: value
+											? 'forever'
+											: 'three',
+									} )
+								}
+							/>
+						</>
+					) }
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>

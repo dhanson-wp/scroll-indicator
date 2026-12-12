@@ -85,6 +85,26 @@ describe( 'save', () => {
 		expect( render( { flowAlign: 'left' } ) ).toMatchSnapshot();
 	} );
 
+	it( 'renders animation settings', () => {
+		expect(
+			render( {
+				animationStyle: 'fade',
+				animationSpeed: 'slow',
+				animationRepeat: 'three',
+			} )
+		).toMatchSnapshot();
+	} );
+
+	it( 'renders animation settings with alignment and position', () => {
+		expect(
+			render( {
+				positionMode: 'fixed',
+				align: 'left',
+				animationStyle: 'none',
+			} )
+		).toMatchSnapshot();
+	} );
+
 	it( 'renders a next block target with an offset', () => {
 		expect(
 			render( { scrollTarget: 'next-block', scrollOffset: 80 } )
@@ -99,5 +119,16 @@ describe( 'save', () => {
 
 	it( 'renders with hiding after scrolling turned off', () => {
 		expect( render( { hideAfterScrolling: false } ) ).toMatchSnapshot();
+	} );
+
+	it( 'renders a scroll target together with animation settings', () => {
+		expect(
+			render( {
+				scrollTarget: 'anchor',
+				scrollAnchor: 'pricing',
+				animationStyle: 'bounce',
+				animationSpeed: 'fast',
+			} )
+		).toMatchSnapshot();
 	} );
 } );
