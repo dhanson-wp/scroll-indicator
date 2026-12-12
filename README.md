@@ -11,7 +11,7 @@ Site builders can choose an icon style, tune the size and color, add optional te
 
 ## Highlights
 
-- Five animated icon styles: mouse, arrow, chevron, dots, and hand.
+- Nine animated icon styles: mouse, arrow, chevron, dots, hand, arrow in circle, cascading chevrons, swipe up, and line and dot.
 - Preset sizes plus a custom CSS size value.
 - Native block editor support for text color, spacing, typography, and alignment.
 - Fixed screen positioning and draggable absolute positioning for hero-style sections.

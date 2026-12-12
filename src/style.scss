@@ -220,6 +220,38 @@
 			animation: scroll-indicator-bounce var(--scroll-indicator-duration) var(--scroll-indicator-iterations, infinite);
 		}
 
+		// Arrow in circle: nudge the arrow down inside the ring
+		.icon-arrow-circle .circle-arrow {
+			animation: scroll-indicator-nudge var(--scroll-indicator-duration) ease-in-out var(--scroll-indicator-iterations, infinite);
+		}
+
+		// Cascading chevrons: light up top to bottom
+		.icon-chevron-cascade .chevron {
+			animation: scroll-indicator-dot-pulse var(--scroll-indicator-dot-duration) ease-in-out var(--scroll-indicator-iterations, infinite);
+		}
+
+		.icon-chevron-cascade .chevron-2 {
+			animation-delay: var(--scroll-indicator-dot-delay);
+		}
+
+		.icon-chevron-cascade .chevron-3 {
+			animation-delay: calc(var(--scroll-indicator-dot-delay) * 2);
+		}
+
+		// Swipe up: the hand slides up while the trail fades in
+		.icon-swipe-up .swipe-hand {
+			animation: scroll-indicator-swipe var(--scroll-indicator-duration) ease-in-out var(--scroll-indicator-iterations, infinite);
+		}
+
+		.icon-swipe-up .swipe-trail {
+			animation: scroll-indicator-fade-pulse var(--scroll-indicator-duration) ease-in-out var(--scroll-indicator-iterations, infinite);
+		}
+
+		// Line and dot: the dot travels down the line
+		.icon-line-dot .travel-dot {
+			animation: scroll-indicator-travel var(--scroll-indicator-duration) ease-in-out var(--scroll-indicator-iterations, infinite);
+		}
+
 		// Animation style overrides: replace the icon's own animation with
 		// one animation on the whole icon.
 		&.is-animation-bounce,
@@ -255,6 +287,52 @@
 
 		50% {
 			transform: scale(1.15);
+		}
+
+	}
+
+	@keyframes scroll-indicator-nudge {
+
+		0%,
+		100% {
+			transform: translateY(-2px);
+		}
+
+		50% {
+			transform: translateY(2px);
+		}
+	}
+
+	@keyframes scroll-indicator-swipe {
+
+		0%,
+		100% {
+			transform: translateY(3px);
+		}
+
+		50% {
+			transform: translateY(-3px);
+		}
+	}
+
+	@keyframes scroll-indicator-travel {
+
+		0% {
+			opacity: 0;
+			transform: translateY(0);
+		}
+
+		20% {
+			opacity: 1;
+		}
+
+		80% {
+			opacity: 1;
+		}
+
+		100% {
+			opacity: 0;
+			transform: translateY(22px);
 		}
 	}
 
