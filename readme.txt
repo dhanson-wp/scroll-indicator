@@ -4,7 +4,7 @@ Tags: block, scroll, animation, indicator, gutenberg
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,8 +25,10 @@ The block is intentionally lightweight. Animations are handled with CSS, respect
 * Native block editor controls for text color, spacing, typography, and alignment.
 * Fixed screen positioning and draggable absolute positioning for hero-style sections.
 * CSS-only animation that respects the visitor's reduced-motion preference.
+* Scroll to the next screen, the next block, or any block's HTML anchor, with an offset for sticky headers.
+* Animation controls: swap the icon's animation for bounce, pulse or fade, turn it off, change the speed, or play it three times and stop.
 * Optional text label beneath the icon.
-* Automatic hide-on-scroll behavior.
+* Automatic hide-on-scroll behavior, which you can turn off.
 * Keyboard-accessible click-to-scroll interaction.
 * No animation libraries or heavy runtime dependencies.
 
@@ -60,7 +62,7 @@ The public source repository is maintained at https://github.com/dhanson-wp/scro
 
 = Does this plugin require a JavaScript animation library? =
 
-No. Animations are handled with CSS. The front-end script only powers click-to-scroll and automatic hide-on-scroll behavior.
+No. Animations are handled with CSS. The front-end script only powers click-to-scroll and the optional hide-on-scroll behavior.
 
 = Can I change the icon color? =
 
@@ -81,7 +83,7 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 == Screenshots ==
 
 1. The block on a full-height hero, animating and inviting the visitor down the page.
-2. Five icon styles: mouse, arrow, chevron, dots, and hand.
+2. Nine icon styles, from a classic mouse to a swipe-up hand for mobile.
 3. Four preset sizes plus any custom CSS size.
 4. Icons and labels follow the block's text color and support custom text.
 5. Absolute positioning pins the indicator anywhere inside a Cover or Group.
@@ -90,6 +92,14 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 8. Finding the block in the inserter.
 
 == Changelog ==
+
+= 1.1.0 =
+
+* New: Scroll behavior settings. Scroll to the next screen, the next block (including the section after a Cover), or a block's HTML anchor, with an optional offset for sticky headers. Keyboard focus follows the scroll.
+* New: Hide after scrolling toggle. The indicator can now stay visible after the visitor scrolls.
+* New: Animation settings. Choose the icon's own animation, bounce, pulse, fade or none, set the speed, and choose whether it repeats forever or plays three times.
+* New: Four icons: arrow in circle, cascading chevrons, swipe up, and line and dot. All nine icons are registered with the WordPress Icons API.
+* Existing blocks keep working without changes.
 
 = 1.0.3 =
 
