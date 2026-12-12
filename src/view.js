@@ -1,3 +1,5 @@
+import { focusScrollTarget, resolveScrollTarget } from './scroll-target';
+
 document.addEventListener( 'DOMContentLoaded', function () {
 	const scrollIndicators = document.querySelectorAll( '.scroll-indicator' );
 
@@ -14,17 +16,46 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		const hideThreshold = 16;
 		let ticking = false;
 
+		const hidesAfterScrolling =
+			indicator.getAttribute( 'data-hide-after-scrolling' ) !== 'false';
+
+		function getScrollBehavior() {
+			return prefersReducedMotion.matches ? 'auto' : 'smooth';
+		}
+
 		function scrollOneViewport() {
 			const windowHeight = window.innerHeight;
 			const targetY = window.scrollY + windowHeight;
 
 			window.scrollTo( {
 				top: targetY,
-				behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+				behavior: getScrollBehavior(),
 			} );
 		}
 
-		indicator.addEventListener( 'click', scrollOneViewport );
+		function scrollToTarget() {
+			const target = resolveScrollTarget( indicator );
+
+			if ( ! target ) {
+				scrollOneViewport();
+				return;
+			}
+
+			const offset =
+				Number.parseFloat(
+					indicator.getAttribute( 'data-scroll-offset' )
+				) || 0;
+			const targetY =
+				target.getBoundingClientRect().top + window.scrollY - offset;
+
+			window.scrollTo( {
+				top: Math.max( 0, targetY ),
+				behavior: getScrollBehavior(),
+			} );
+			focusScrollTarget( target );
+		}
+
+		indicator.addEventListener( 'click', scrollToTarget );
 
 		indicator.style.cursor = 'pointer';
 
@@ -82,6 +113,10 @@ document.addEventListener( 'DOMContentLoaded', function () {
 
 		function handleReducedMotionChange() {
 			handleScroll();
+		}
+
+		if ( ! hidesAfterScrolling ) {
+			return;
 		}
 
 		handleScroll();

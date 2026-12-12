@@ -55,6 +55,18 @@
 		"flowAlign": {
 			"type": "string",
 			"default": "center"
+		},
+		"scrollTarget": {
+			"type": "string",
+			"default": "viewport"
+		},
+		"scrollAnchor": {
+			"type": "string",
+			"default": ""
+		},
+		"scrollOffset": {
+			"type": "number",
+			"default": 0
 		}
 	},
 	"supports": {
