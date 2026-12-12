@@ -55,6 +55,30 @@
     "flowAlign": {
       "type": "string",
       "default": "center"
+    },
+    "animationStyle": {
+      "type": "string",
+      "default": "default"
+    },
+    "animationSpeed": {
+      "type": "string",
+      "default": "normal"
+    },
+    "animationRepeat": {
+      "type": "string",
+      "default": "forever"
+    },
+    "scrollTarget": {
+      "type": "string",
+      "default": "viewport"
+    },
+    "scrollAnchor": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollOffset": {
+      "type": "number",
+      "default": 0
     }
   },
   "supports": {

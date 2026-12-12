@@ -8,6 +8,8 @@ import {
 	getScreenPositionFromAlignment,
 	getAlignmentClassName,
 } from './position';
+import { getAnimationClassNames } from './animation';
+import { getScrollTargetDataAttributes } from './scroll-target';
 
 export default function save( { attributes } ) {
 	const {
@@ -22,6 +24,7 @@ export default function save( { attributes } ) {
 		absoluteX = 50,
 		absoluteY = 85,
 		flowAlign = 'center',
+		hideAfterScrolling = true,
 	} = attributes;
 
 	const normalizedIconType = getIconType( iconType );
@@ -36,13 +39,17 @@ export default function save( { attributes } ) {
 	);
 
 	const blockProps = useBlockProps.save( {
-		className: getPositionClassNames(
-			positionMode,
-			normalizedScreenPosition,
-			normalizedFlowAlign
-		)
-			.concat( ' ', getAlignmentClassName( align ) )
-			.trim(),
+		className: [
+			getPositionClassNames(
+				positionMode,
+				normalizedScreenPosition,
+				normalizedFlowAlign
+			),
+			getAlignmentClassName( align ),
+			getAnimationClassNames( attributes ),
+		]
+			.filter( Boolean )
+			.join( ' ' ),
 		style: {
 			'--scroll-indicator-size': sizeValue,
 			...getPositionStyle( positionMode, absoluteX, absoluteY ),
@@ -55,7 +62,10 @@ export default function save( { attributes } ) {
 				type="button"
 				className={ `scroll-indicator icon-${ normalizedIconType }` }
 				aria-label={ label }
-				data-hide-after-scrolling="true"
+				data-hide-after-scrolling={
+					hideAfterScrolling === false ? 'false' : 'true'
+				}
+				{ ...getScrollTargetDataAttributes( attributes ) }
 			>
 				<IconRenderer iconType={ normalizedIconType } />
 				{ showText && <div className="scroll-text">{ label }</div> }
