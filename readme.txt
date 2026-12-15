@@ -105,6 +105,7 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 * New: Hide after scrolling toggle. The indicator can now stay visible after the visitor scrolls.
 * New: Animation settings. Choose the icon's own animation, bounce, pulse, fade or none, set the speed, and choose whether it repeats forever or plays three times.
 * New: Four icons: arrow in circle, cascading chevrons, swipe up, and line and dot. All nine icons are registered with the WordPress Icons API.
+* New: Live demo and Rate links on the Plugins screen.
 * Existing blocks keep working without changes.
 
 = 1.0.3 =
