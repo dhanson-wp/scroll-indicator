@@ -101,9 +101,18 @@ jobs:
 
       # Pressship exits non-zero when it finds blocking issues. Keep going so
       # the next step can print every finding as an annotation and decide.
+      # Node's built-in fetch sometimes crashes (`assert(!this.paused)`) while
+      # Pressship downloads the SQLite plugin for Plugin Check, before any
+      # JSON is written. Retry only that case, up to three times.
       - name: Run Pressship verify
         run: |
-          pressship verify . --json > "$RUNNER_TEMP/verify.json" || echo "pressship verify exited with $?"
+          for attempt in 1 2 3; do
+            pressship verify . --json > "$RUNNER_TEMP/verify.json" || echo "pressship verify exited with $?"
+            if grep -q '{' "$RUNNER_TEMP/verify.json"; then
+              break
+            fi
+            echo "::warning::Pressship verify stopped before writing JSON (attempt $attempt of 3)."
+          done
           cat "$RUNNER_TEMP/verify.json"
 
       - name: Report findings
