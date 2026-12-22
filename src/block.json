@@ -7,6 +7,14 @@
 	"category": "widgets",
 	"icon": "arrow-down",
 	"description": "An animated scroll indicator with multiple icon styles that encourages users to scroll down the page.",
+	"keywords": [
+		"scroll down",
+		"scroll arrow",
+		"down arrow",
+		"mouse scroll",
+		"scroll cue",
+		"hero"
+	],
 	"example": {},
 	"attributes": {
 		"iconType": {

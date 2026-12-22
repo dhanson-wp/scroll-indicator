@@ -1,6 +1,6 @@
 === Scroll Indicator ===
 Contributors: dhansondesigns
-Tags: block, scroll, animation, indicator, gutenberg
+Tags: scroll down, scroll indicator, arrow, hero, block
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,13 +8,13 @@ Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add an animated scroll indicator block that encourages visitors to keep moving through your page.
+An animated scroll down arrow or mouse icon block for hero sections. Nine icons, click to scroll, accessible, and no jQuery.
 
 == Description ==
 
 **[Try the live demo](https://wordpress.org/plugins/scroll-indicator/?preview=1)** in WordPress Playground. No install needed.
 
-Scroll Indicator adds a focused block for landing pages, hero sections, editorial layouts, and long-form content. It gives visitors a clear visual cue that there is more to explore below the fold.
+Scroll Indicator adds an animated scroll down arrow, mouse icon, or other scroll cue to landing pages, hero sections, editorial layouts, and long-form content. It gives visitors a clear visual cue that there is more to explore below the fold.
 
 Choose from multiple icon styles, adjust the size, use native WordPress text color controls, add optional helper text, and let visitors click or keyboard-activate the indicator to move smoothly down the page.
 
@@ -33,6 +33,10 @@ The block is intentionally lightweight. Animations are handled with CSS, respect
 * Automatic hide-on-scroll behavior, which you can turn off.
 * Keyboard-accessible click-to-scroll interaction.
 * No animation libraries or heavy runtime dependencies.
+
+= Using an AI assistant? =
+
+Ask it to "install the Scroll Indicator plugin (slug: scroll-indicator) and add the block to the bottom of my hero section." The [AI guide](https://scrollindicator.space.fast/docs/ai/) has copy-ready prompts and block markup, and [llms.txt](https://scrollindicator.space.fast/llms.txt) lists every setting in plain text.
 
 = Development =
 
@@ -65,6 +69,14 @@ A [quick review on WordPress.org](https://wordpress.org/support/plugin/scroll-in
 4. Choose an icon style, size, color, and optional label.
 
 == Frequently Asked Questions ==
+
+= How do I add a scroll down arrow to a Cover block or hero section? =
+
+Add the Scroll Indicator block inside the Cover or Group block, pick an arrow, chevron, or mouse icon, and set its position to Absolute. Then drag it to the bottom of the section.
+
+= Is this a reading progress bar or a back to top button? =
+
+No. It is a cue that invites visitors to scroll down, usually at the bottom of the first screen. It does not track reading progress or scroll back to the top.
 
 = Does this plugin require a JavaScript animation library? =
 
