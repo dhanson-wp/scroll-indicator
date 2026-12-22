@@ -1,0 +1,2 @@
+{"preferredVersions":{"php":"8.3","wp":"latest"},"landingPage":"/wp-admin/","login":true,
+ "steps":[{"step":"installPlugin","pluginData":{"resource":"git:directory","url":"https://github.com/dhanson-wp/scroll-indicator","ref":"trunk","refType":"branch"},"options":{"activate":true,"targetFolderName":"scroll-indicator"}}]}

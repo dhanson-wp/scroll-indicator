@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:SG;src:url(node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:SG;src:url(node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JBM;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2)}
+body{margin:0;background:#333}
+.ink{background:#0B0D0E;position:relative;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:radial-gradient(#262B2E 1.2px,transparent 1.3px);background-size:22px 22px}
+.grid.ember{background-image:radial-gradient(rgba(255,122,69,.28) 1.4px,transparent 1.5px);background-size:44px 44px;background-position:11px 11px}
+.fade{position:absolute;inset:0}
+#icon{width:256px;height:256px;margin:20px;background:transparent}#icon img{display:block}
+#banner{width:1544px;height:500px;margin:20px}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,122,69,.30),rgba(255,122,69,.08) 40%,transparent 70%)}
+svg{position:absolute;overflow:visible}
+.brand{position:absolute;left:96px;top:78px;display:flex;align-items:center;gap:14px;font:600 30px SG;color:#ECEDE9;letter-spacing:-.01em}
+h1{position:absolute;left:96px;top:150px;margin:0;font:700 84px/1.02 SG;color:#ECEDE9;letter-spacing:-.025em;width:900px}
+.mono{position:absolute;left:96px;bottom:70px;font:400 24px JBM;color:#8C9390;letter-spacing:.01em}
+.mono b{color:#FF7A45;font-weight:400}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="trail" viewBox="120 80 272 348"><circle cx="256" cy="104" r="18" fill="#FF7A45" opacity=".3"/><circle cx="256" cy="164" r="22" fill="#FF7A45" opacity=".55"/><circle cx="256" cy="232" r="26" fill="#FF7A45" opacity=".85"/><path d="M146 300 256 404 366 300" fill="none" stroke="#FF7A45" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<div id="icon"><img src="logo.svg" width="256" height="256"></div>
+
+<div id="banner" class="ink">
+ <div class="grid"></div><div class="grid ember" style="-webkit-mask:radial-gradient(ellipse 40% 90% at 82% 50%,#000,transparent);mask:radial-gradient(ellipse 40% 90% at 82% 50%,#000,transparent)"></div>
+ <div class="fade" style="background:linear-gradient(90deg,#0B0D0E 0%,rgba(11,13,14,.92) 45%,rgba(11,13,14,0) 75%),radial-gradient(ellipse 120% 100% at 80% 50%,transparent 40%,#0B0D0E 100%)"></div>
+ <div class="glow" style="left:1070px;top:20px;width:460px;height:460px"></div>
+ <svg style="left:1180px;top:95px" width="242" height="310"><use href="#trail"/></svg>
+ <div class="brand"><svg style="position:static" width="27" height="34"><use href="#trail"/></svg>Scroll Indicator</div>
+ <h1>Show visitors there&rsquo;s more below.</h1>
+ <div class="mono">Free block <b>·</b> 9 animated icons <b>·</b> scroll to any section</div>
+</div>
+</body></html>

@@ -4,21 +4,24 @@
 
 Scroll Indicator is a lightweight WordPress block for adding a “keep scrolling” cue to landing pages, editorial layouts, hero sections, and long-form content.
 
-Site builders can choose an icon style, tune the size and color, add optional text, and let visitors click or keyboard-activate the indicator to move one viewport down the page.
+Site builders can choose an icon style, tune the size, color, and animation, add optional text, and let visitors click or keyboard-activate the indicator to scroll one screen down, to the next block, or to any anchor on the page.
 
 - [Scroll Indicator on WordPress.org](https://wordpress.org/plugins/scroll-indicator/)
 - [Live demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dhanson-wp/scroll-indicator/trunk/.wordpress-org/blueprints/blueprint.json)
+- [Every 1.1 feature on one page in Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/dhanson-wp/scroll-indicator/trunk/.wp-playground/demo.json)
 
 ## Highlights
 
 - Nine animated icon styles: mouse, arrow, chevron, dots, hand, arrow in circle, cascading chevrons, swipe up, and line and dot.
+- Scroll targets: one screen down, the next block, or any HTML anchor, with an offset for sticky headers.
+- Animation settings: bounce, pulse, fade, or none, at slow, normal, or fast speed, repeating forever or three times.
 - Preset sizes plus a custom CSS size value.
 - Native block editor support for text color, spacing, typography, and alignment.
-- Fixed screen positioning and draggable absolute positioning for hero-style sections.
+- Flow, fixed, and draggable absolute positioning for hero-style sections.
 - CSS-only animation that respects `prefers-reduced-motion`.
 - Optional helper text beneath the icon.
-- Automatic hide-on-scroll behavior.
-- Keyboard-accessible click-to-scroll behavior on the front end.
+- Optional hide-on-scroll behavior.
+- Keyboard-accessible click-to-scroll that moves focus to the target.
 - No animation libraries or heavy runtime dependencies.
 
 ## Installation
