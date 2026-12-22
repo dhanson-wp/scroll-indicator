@@ -90,13 +90,13 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 
 1. The block on a full-height hero, inviting the visitor down the page.
 2. Nine icon styles, from a classic mouse to a swipe-up hand for mobile.
-3. Four preset sizes plus any custom CSS size.
-4. Icons and labels follow the block's text color and support custom text.
-5. Absolute positioning pins the indicator anywhere inside a Cover or Group.
-6. Accessible by default: a real button, reduced-motion aware, keyboard friendly.
+3. The same block fits any design: pick the icon, label, and color for each page.
+4. On phones, the swipe-up icon gives a clear, touch-friendly cue.
+5. Four preset sizes plus any CSS size, in any color.
+6. Block settings in the editor: icon type, size, and label.
 7. Scroll behavior settings: scroll one screen, to the next block, or to any anchor, with an offset for sticky headers.
 8. Animation settings: style, speed, and whether it repeats forever or plays three times.
-9. Block settings in the editor sidebar: icon type, size, and label.
+9. Absolute positioning pins the indicator anywhere inside a Cover or Group.
 
 == Changelog ==
 
