@@ -1,5 +1,5 @@
 import { registerBlockType } from '@wordpress/blocks';
-import { arrowDown } from '@wordpress/icons';
+import { blockIcon } from './block-icon';
 import './style.scss';
 
 import Edit from './edit';
@@ -8,7 +8,7 @@ import deprecated from './deprecated';
 import metadata from './block.json';
 
 registerBlockType( metadata.name, {
-	icon: arrowDown,
+	icon: blockIcon,
 	edit: Edit,
 	save,
 	deprecated,

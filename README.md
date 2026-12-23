@@ -1,4 +1,4 @@
-![Scroll Indicator brand banner](.wordpress-org/banner-1544x500.png)
+![Scroll Indicator brand banner](.wordpress-org/banner-1544x500.gif)
 
 # Scroll Indicator
 
