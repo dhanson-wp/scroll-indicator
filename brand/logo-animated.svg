@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Scroll Indicator</title><style>
+circle,path{transform-box:fill-box;transform-origin:center;animation:3s infinite both}
+@keyframes enter{0%,33%{transform:translateY(-44px) scale(.5);opacity:0}52%,to{transform:none;opacity:.3}}
+@keyframes grow{0%,29%{transform:none;opacity:.3;animation-timing-function:cubic-bezier(.6,0,.3,1)}48%,to{transform:translateY(60px) scale(1.2222);opacity:.55}}
+@keyframes near{0%,26%{transform:none;opacity:.55;animation-timing-function:cubic-bezier(.6,0,.3,1)}44%,to{transform:translateY(68px) scale(1.1818);opacity:.85}}
+@keyframes land{0%,23%{transform:none;opacity:.85;animation-timing-function:cubic-bezier(.55,0,.9,.55)}35%{transform:translateY(166px) scale(.7);opacity:1}35.1%,to{transform:translateY(166px) scale(.7);opacity:0}}
+@keyframes catch{0%,34%{transform:none;animation-timing-function:cubic-bezier(.1,.7,.3,1)}39%{transform:translateY(24px);animation-timing-function:cubic-bezier(.4,0,.4,1)}48%{transform:translateY(-7px);animation-timing-function:ease-in-out}55%,to{transform:none}}
+.enter{animation-name:enter}.grow{animation-name:grow}.near{animation-name:near}.land{animation-name:land}.catch{animation-name:catch}
+@media (prefers-reduced-motion:reduce){circle,path{animation:none}.enter{opacity:0}}
+</style><rect width="512" height="512" rx="112" fill="#0B0D0E"/><g fill="#FF7A45"><circle class="enter" cx="256" cy="104" r="18" opacity="0"/><circle class="grow" cx="256" cy="104" r="18" opacity=".3"/><circle class="near" cx="256" cy="164" r="22" opacity=".55"/><circle class="land" cx="256" cy="232" r="26" opacity=".85"/><path class="catch" d="M146 300 256 404 366 300" fill="none" stroke="#FF7A45" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

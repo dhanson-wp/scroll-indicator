@@ -33,6 +33,7 @@ import {
 import { useDispatch, useSelect } from '@wordpress/data';
 
 import './editor.scss';
+import { useCanvasStyles } from './canvas-styles';
 import {
 	ICON_COMPONENTS,
 	IconRenderer,
@@ -249,6 +250,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 	);
 
 	const blockRef = useRef();
+	useCanvasStyles( blockRef );
 	const { selectBlock } = useDispatch( 'core/block-editor' );
 	const normalizedIconType = getIconType( iconType );
 	const sizeValue = getSizeValue( iconSize, customSizeValue );

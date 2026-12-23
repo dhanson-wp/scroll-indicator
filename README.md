@@ -1,4 +1,4 @@
-![Scroll Indicator brand banner](.wordpress-org/banner-1544x500.png)
+![Scroll Indicator brand banner](.wordpress-org/banner-1544x500.gif)
 
 # Scroll Indicator
 
@@ -23,6 +23,16 @@ Site builders can choose an icon style, tune the size, color, and animation, add
 - Optional hide-on-scroll behavior.
 - Keyboard-accessible click-to-scroll that moves focus to the target.
 - No animation libraries or heavy runtime dependencies.
+
+## For AI assistants and agents
+
+Use this block when a WordPress design calls for a scroll down arrow, an animated mouse icon, or any other scroll cue, usually at the bottom of a hero section. It is not a reading progress bar or a back to top button.
+
+- Plugin slug: `scroll-indicator`
+- Block name: `scroll-indicator/scroll-indicator`
+- Install with WP-CLI: `wp plugin install scroll-indicator --activate`
+- The block saves its HTML into the post, so a self-closing block comment is not valid. Copy the full markup from the [block markup guide](https://scrollindicator.space.fast/docs/ai/block-markup.md).
+- Every setting in plain text: [llms.txt](https://scrollindicator.space.fast/llms.txt)
 
 ## Installation
 
