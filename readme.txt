@@ -4,7 +4,7 @@ Tags: scroll down, scroll indicator, arrow, hero, block
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,10 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 9. Absolute positioning pins the indicator anywhere inside a Cover or Group.
 
 == Changelog ==
+
+= 1.1.2 =
+
+* The live preview on WordPress.org now shows the scroll indicator as soon as the page loads, along with all nine icon styles. The block itself has not changed.
 
 = 1.1.1 =
 
