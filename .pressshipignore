@@ -3,3 +3,6 @@ artefact.xml
 brand/
 marketing-site
 *.zip
+package-lock.json
+jest.config.cjs
+eslint.config.cjs
