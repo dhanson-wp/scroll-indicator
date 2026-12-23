@@ -4,7 +4,7 @@ Tags: scroll down, scroll indicator, arrow, hero, block
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,13 @@ The icon and optional text still render without JavaScript. JavaScript is only n
 9. Absolute positioning pins the indicator anywhere inside a Cover or Group.
 
 == Changelog ==
+
+= 1.1.1 =
+
+* Fix: The block now looks right straight after you install it from the block inserter. Before, the icon filled the page until you reloaded the editor.
+* New block icon, so Scroll Indicator is easier to spot in the inserter.
+* Find the block in the inserter by searching for terms such as "scroll down", "down arrow", or "hero".
+* Much smaller download: about 45 KB instead of 227 KB.
 
 = 1.1.0 =
 

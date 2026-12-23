@@ -3,7 +3,7 @@
  * Plugin Name:       Scroll Indicator
  * Plugin URI:        https://scrollindicator.space.fast/
  * Description:       An animated scroll indicator with multiple icon styles that encourages users to scroll down the page.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Derek Hanson
